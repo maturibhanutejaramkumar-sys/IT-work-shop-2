@@ -1,0 +1,184 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IT Workshop</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: #f4f7fb;
+            color: #222;
+        }
+
+        header {
+            background: #142b50;
+            color: white;
+            padding: 20px 8%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        header h2 {
+            color: #00d4ff;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            margin: 10px;
+        }
+
+        .hero {
+            text-align: center;
+            padding: 100px 20px;
+            background: linear-gradient(120deg, #142b50, #0879c9);
+            color: white;
+        }
+
+        .hero h1 {
+            font-size: 42px;
+            margin-bottom: 20px;
+        }
+
+        .hero p {
+            font-size: 18px;
+            margin-bottom: 30px;
+        }
+
+        .btn {
+            background: #00d4ff;
+            color: #142b50;
+            padding: 13px 25px;
+            border-radius: 6px;
+            text-decoration: none;
+            font-weight: bold;
+            display: inline-block;
+        }
+
+        section {
+            padding: 50px 8%;
+            text-align: center;
+        }
+
+        section h2 {
+            margin-bottom: 25px;
+            color: #142b50;
+        }
+
+        .topics {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        .card {
+            background: white;
+            padding: 25px;
+            width: 220px;
+            border-radius: 10px;
+            box-shadow: 0 3px 12px #0002;
+        }
+
+        .card h3 {
+            color: #0879c9;
+            margin-bottom: 12px;
+        }
+
+        #about {
+            background: white;
+        }
+
+        #contact {
+            background: #e6f2ff;
+        }
+
+        footer {
+            background: #142b50;
+            color: white;
+            text-align: center;
+            padding: 20px;
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <h2>IT WORKSHOP</h2>
+    <nav>
+        <a href="#home">Home</a>
+        <a href="#about">About</a>
+        <a href="#topics">Topics</a>
+        <a href="#contact">Contact</a>
+    </nav>
+</header>
+
+<div class="hero" id="home">
+    <h1>Welcome to IT Workshop</h1>
+    <p>Learn Technology, Build Skills and Explore Innovation.</p>
+    <a href="#contact" class="btn">Register Now</a>
+</div>
+
+<section id="about">
+    <h2>About Our Workshop</h2>
+    <p>
+        Our IT Workshop helps students learn computer technologies,
+        programming skills and practical applications.
+        Join us to improve your technical knowledge.
+    </p>
+</section>
+
+<section id="topics">
+    <h2>Workshop Topics</h2>
+
+    <div class="topics">
+        <div class="card">
+            <h3>HTML</h3>
+            <p>Learn website structure and web development basics.</p>
+        </div>
+
+        <div class="card">
+            <h3>CSS</h3>
+            <p>Design beautiful and attractive websites.</p>
+        </div>
+
+        <div class="card">
+            <h3>JavaScript</h3>
+            <p>Make websites interactive and dynamic.</p>
+        </div>
+
+        <div class="card">
+            <h3>Python</h3>
+            <p>Learn programming and problem solving.</p>
+        </div>
+    </div>
+</section>
+
+<section id="contact">
+    <h2>Contact Us</h2>
+    <p>Email: itworkshop@gmail.com</p>
+    <p>Phone: 9876543210</p>
+    <br>
+    <a href="mailto:itworkshop@gmail.com" class="btn">
+        Send Email
+    </a>
+</section>
+
+<footer>
+    <p>© 2026 IT Workshop | All Rights Reserved</p>
+</footer>
+
+</body>
+</html>
