@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Hardware &amp; Software Requirements Specification</title>
+  <style>
+    :root {
+      --bg-color: #ffffff;
+      --bg-subtle: #f6f8fa;
+      --border-color: #d0d7de;
+      --text-primary: #1f2328;
+      --text-secondary: #656d76;
+      --accent-blue: #0969da;
+      --badge-high-bg: #ffebe9;
+      --badge-high-text: #cf222e;
+      --badge-med-bg: #fff8c5;
+      --badge-med-text: #9a6700;
+      --badge-low-bg: #dafbe1;
+      --badge-low-text: #1a7f37;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans", Helvetica, Arial, sans-serif;
+      color: var(--text-primary);
+      background-color: var(--bg-color);
+      line-height: 1.6;
+    }
+
+    /* GitHub-style Top Header */
+    header {
+      background-color: var(--bg-subtle);
+      border-bottom: 1px solid var(--border-color);
+      padding: 16px 24px;
+    }
+
+    .header-container {
+      max-width: 1012px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .repo-title {
+      font-size: 20px;
+      font-weight:
