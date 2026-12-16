@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Software Requirements Specification</title>
+  <style>
+    :root {
+      --bg-color: #ffffff;
+      --bg-subtle: #f6f8fa;
+      --border-color: #d0d7de;
+      --text-primary: #1f2328;
+      --text-secondary: #656d76;
+      --accent-blue: #0969da;
+      --badge-high-bg: #ffebe9;
+      --badge-high-text: #cf222e;
+      --badge-med-bg: #fff8c5;
+      --badge-med-text: #9a6700;
+      --badge-low-bg: #dafbe1;
+      --badge-low-text: #1a7f37;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans", Helvetica, Arial, sans-serif;
+      color: var(--text-primary);
+      background-color: var(--bg-color);
+      line-height: 1.6;
+    }
+
+    /* GitHub-style Top Header */
+    header {
+      background-color: var(--bg-subtle);
+      border-bottom: 1px solid var(--border-color);
+      padding: 16px 24px;
+    }
+
+    .header-container {
+      max-width: 1012px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .repo-title {
+      font-size: 20px;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .repo-title a {
+      color: var(--accent-blue);
+      text-decoration: none;
+    }
+
+    .repo-title a:hover {
+      text-decoration: underline;
+    }
+
+    .badge {
+      font-size: 12px;
+      font-weight: 500;
+      padding: 2px 10px;
+      border-radius: 2em;
+      border: 1px solid var(--border-color);
+      color: var(--text-secondary);
+      background-color: var(--bg-color);
+    }
+
+    .github-btn {
+      display: inline-block;
+      padding: 6px 14px;
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--text-primary);
+      background-color: var(--bg-color);
+      border: 1px solid var(--border-color);
+      border-radius: 6px;
+      text-decoration: none;
+      transition: background-color 0.2s;
+    }
+
+    .github-btn:hover {
+      background-color: #f3f4f6;
+    }
+
+    /* Main Layout */
+    .container {
+      max-width: 1012px;
+      margin: 24px auto;
+      padding: 0 24px;
+      display: grid;
+      grid-template-columns: 220px 1fr;
+      gap: 32px;
+    }
+
+    /* Sidebar Navigation */
+    aside nav {
+      position: sticky;
+      top: 24px;
+    }
+
+    aside h3 {
+      font-size: 12px;
+      text-transform: uppercase;
+      color: var(--text-secondary);
+      letter-spacing: 0.5px;
+      margin-bottom: 10px;
+    }
+
+    aside ul {
+      list-style: none;
+      border-left: 1px solid var(--border-color);
+    }
+
+    aside li a {
+      display: block;
+      padding: 6px 12px;
+      font-size: 14px;
+      color: var(--text-secondary);
+      text-decoration: none;
+    }
+
+    aside li a:hover {
+      color: var(--accent-blue);
+      border-left: 2px solid var(--accent-blue);
+      margin-left: -1px;
+    }
+
+    /* Content Area */
+    main section {
+      margin-bottom: 36px;
+    }
+
+    h1 {
+      font-size: 28px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border-color);
+      margin-bottom: 16px;
+    }
+
+    h2 {
+      font-size: 20px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--border-color);
+      margin-bottom: 14px;
+    }
+
+    p {
+      margin-bottom: 14px;
+      color: var(--text-primary);
+    }
+
+    /* Tables */
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 10px;
+      font-size: 14px;
+    }
+
+    th, td {
+      border: 1px solid var(--border-color);
+      padding: 10px 12px;
+      text-align: left;
+    }
+
+    th {
+      background-color: var(--bg-subtle);
+      font-weight: 600;
+    }
+
+    tr:nth-child(even) {
+      background-color: #fafbfc;
+    }
+
+    /* Priority Tags */
+    .tag {
+      display: inline-block;
+      padding: 2px 8px;
+      font-size: 12px;
+      font-weight: 600;
+      border-radius: 12px;
+    }
+
+    .tag-high { background: var(--badge-high-bg); color: var(--badge-high-text); }
+    .tag-med  { background: var(--badge-med-bg);  color: var(--badge-med-text); }
+    .tag-low  { background: var(--badge-low-bg);  color: var(--badge-low-text); }
+
+    /* Code Block */
+    pre {
+      background-color: var(--bg-subtle);
+      border: 1px solid var(--border-color);
+      border-radius: 6px;
+      padding: 14px;
+      overflow-x: auto;
+      font-family: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace;
+      font-size: 13px;
+      margin-top: 10px;
+    }
+
+    ul.req-list {
+      margin-left: 20px;
+    }
+
+    ul.req-list li {
+      margin-bottom: 8px;
+    }
+
+    footer {
+      max-width: 1012px;
+      margin: 40px auto 24px;
+      padding: 20px 24px 0;
+      border-top: 1px solid var(--border-color);
+      font-size: 13px;
+      color: var(--text-secondary);
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    @media (max-width: 768px) {
+      .container {
+        grid-template-columns: 1fr;
+      }
+      aside {
+        display: none;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="header-container">
+      <div class="repo-title">
+        <a href="https://github.com/your-username/your-repo">your-username / project-name</a>
+        <span class="badge">v1.0.0</span>
+        <span class="badge">SRS</span>
+      </div>
+      <a class="github-btn" href="https://github.com/your-username/your-repo" target="_blank">View on GitHub</a>
+    </div>
+  </header>
+
+  <div class="container">
+    <!-- Sidebar Table of Contents -->
+    <aside>
+      <nav>
+        <h3>Contents</h3>
+        <ul>
+          <li><a href="#overview">1. Overview</a></li>
+          <li><a href="#system-requirements">2. System Requirements</a></li>
+          <li><a href="#dependencies">3. Software Dependencies</a></li>
+          <li><a href="#functional">4. Functional Requirements</a></li>
+          <li><a href="#non-functional">5. Non-Functional Requirements</a></li>
